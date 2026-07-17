@@ -192,10 +192,11 @@ struct MemberCard: View {
     @Environment(\.colorScheme) private var scheme
 
     private var recordCount: Int {
-        (member.vaccinations?.count ?? 0)
-        + (member.medications?.count ?? 0)
-        + (member.visits?.count ?? 0)
-        + (member.documents?.count ?? 0)
+        let vaccinations: Int = member.vaccinations?.count ?? 0
+        let medications: Int = member.medications?.count ?? 0
+        let visits: Int = member.visits?.count ?? 0
+        let documents: Int = member.documents?.count ?? 0
+        return vaccinations + medications + visits + documents
     }
 
     var body: some View {
